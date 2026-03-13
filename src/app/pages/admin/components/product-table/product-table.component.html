@@ -1,0 +1,89 @@
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
+      <tr>
+        <th class="px-5 py-3 text-left">Imagen</th>
+        <th class="px-5 py-3 text-left">Producto</th>
+        <th class="px-5 py-3 text-left">Precio</th>
+        <th class="px-5 py-3 text-left">Stock</th>
+        <th class="px-5 py-3 text-center">Acciones</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-50">
+
+      @for (product of products; track product.id) {
+        <tr class="hover:bg-gray-50 transition">
+          <td class="px-5 py-3">
+            @if (product.image_url) {
+              <img
+                [src]="apiUrl + product.image_url"
+                [alt]="product.name"
+                class="w-12 h-12 object-cover rounded-xl border border-gray-100"
+              />
+            } @else {
+              <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-gray-300 text-xl">🖼️</div>
+            }
+          </td>
+          <td class="px-5 py-3">
+            <p class="font-semibold text-gray-800">{{ product.name }}</p>
+            <p class="text-gray-400 text-xs truncate max-w-[200px]">{{ product.description }}</p>
+          </td>
+          <td class="px-5 py-3">
+            <span class="text-green-600 font-bold">S/ {{ product.price }}</span>
+          </td>
+          <td class="px-5 py-3">
+            <span
+              class="px-2.5 py-1 rounded-full text-xs font-semibold"
+              [class]="product.stock > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-500'"
+            >
+              {{ product.stock > 0 ? product.stock + ' unid.' : 'Agotado' }}
+            </span>
+          </td>
+          <td class="px-5 py-3">
+            <div class="flex justify-center gap-2">
+              <button
+                (click)="onEdit.emit(product)"
+                class="px-3 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-xs font-medium transition"
+              >✏️ Editar</button>
+              <button
+                (click)="onDelete.emit(product.id)"
+                class="px-3 py-1.5 bg-red-50 text-red-500 hover:bg-red-100 rounded-lg text-xs font-medium transition"
+              >🗑️ Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      }
+
+      @if (products.length === 0) {
+        <tr>
+          <td colspan="5" class="text-center py-16 text-gray-400">
+            <p class="text-4xl mb-3">📦</p>
+            <p>No hay productos aún</p>
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+
+  <!-- Paginación -->
+  <div class="flex justify-between items-center px-5 py-3 border-t border-gray-100 text-sm text-gray-500">
+    <span>{{ pagination.total }} productos en total</span>
+    <div class="flex items-center gap-2">
+      <button
+        (click)="onPageChange.emit(pagination.page - 1)"
+        [disabled]="pagination.page === 1"
+        class="px-3 py-1.5 border rounded-lg disabled:opacity-40 hover:bg-gray-50 transition"
+      >← Ant.</button>
+      <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-lg font-medium">
+        {{ pagination.page }} / {{ pagination.totalPages }}
+      </span>
+      <button
+        (click)="onPageChange.emit(pagination.page + 1)"
+        [disabled]="pagination.page === pagination.totalPages"
+        class="px-3 py-1.5 border rounded-lg disabled:opacity-40 hover:bg-gray-50 transition"
+      >Sig. →</button>
+    </div>
+  </div>
+
+</div>
